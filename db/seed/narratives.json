@@ -1,0 +1,79 @@
+[
+  {
+    "_id": "N-DOM-001",
+    "category": "CLEAN",
+    "formats": [
+      "NEFT",
+      "RTGS"
+    ],
+    "text": "Invoice INV-{n} consulting fees",
+    "synthetic": true
+  },
+  {
+    "_id": "N-DOM-002",
+    "category": "CLEAN",
+    "formats": [
+      "NEFT"
+    ],
+    "text": "Rent for flat 302 October 2026",
+    "synthetic": true
+  },
+  {
+    "_id": "N-DOM-003",
+    "category": "CLEAN",
+    "formats": [
+      "NEFT",
+      "RTGS"
+    ],
+    "text": "Supply of cotton yarn PO {n}",
+    "synthetic": true
+  },
+  {
+    "_id": "N-DOM-004",
+    "category": "CLEAN",
+    "formats": [
+      "RTGS"
+    ],
+    "text": "Advance for machine spares order {n}",
+    "synthetic": true
+  },
+  {
+    "_id": "N-DOM-005",
+    "category": "CLEAN",
+    "formats": [
+      "NEFT"
+    ],
+    "text": "Tuition fees term 2",
+    "synthetic": true
+  },
+  {
+    "_id": "N-XB-001",
+    "category": "CLEAN",
+    "formats": [
+      "MT103",
+      "PACS008"
+    ],
+    "text": "Payment for precision tools invoice {n}",
+    "synthetic": true
+  },
+  {
+    "_id": "N-XB-002",
+    "category": "CLEAN",
+    "formats": [
+      "MT103",
+      "PACS008"
+    ],
+    "text": "Software services Q3 2026 invoice {n}",
+    "synthetic": true
+  },
+  {
+    "_id": "N-XB-003",
+    "category": "CLEAN",
+    "formats": [
+      "MT103",
+      "PACS008"
+    ],
+    "text": "Electronic components order {n}",
+    "synthetic": true
+  }
+]

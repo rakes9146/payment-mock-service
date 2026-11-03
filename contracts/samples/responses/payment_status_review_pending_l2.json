@@ -1,0 +1,29 @@
+{
+  "event_id": "019a3f60-11a0-7b02-9c20-000000000004",
+  "event_type": "PaymentStatusChanged",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NSH4D",
+  "causation_id": "019a3f5f-0000-7000-8000-000000000004",
+  "payment_id": "pay_01K7RQ8X2M00000000003NSH4D",
+  "screening_request_id": null,
+  "producer": "orchestrator@2.0.0",
+  "timestamp": "2026-10-17T04:34:00.004Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4744-00f067aa0ba90244-01"
+  },
+  "payload": {
+    "txn_ref": "MT26101700000008",
+    "source_system": "MOCK",
+    "state": "REVIEW_PENDING_L2",
+    "previous_state": "AI_SCREENING",
+    "is_terminal": false,
+    "disposition": null,
+    "reason_code": null,
+    "screening_outcome": "POTENTIAL_MATCH",
+    "review_tier": "ANALYST",
+    "payment_version": 5,
+    "alert_id": "alr_01K7RQ8X2M00000000000008",
+    "applied_decision_id": null
+  }
+}

@@ -1,0 +1,490 @@
+[
+  {
+    "_id": "P-IN-IND-001",
+    "kind": "INDIVIDUAL",
+    "name": "Ravi Kumar",
+    "address": {
+      "street": "14 Hill Road, Bandra West",
+      "town": "Mumbai",
+      "state": "Maharashtra",
+      "postcode": "400050",
+      "country": "IN"
+    },
+    "account_number": "900000001001",
+    "ifsc_ref": "FICT0001001",
+    "bic_ref": null,
+    "tags": [
+      "clean",
+      "domestic"
+    ],
+    "synthetic": true,
+    "dob": "1985-02-11",
+    "nationality": "IN"
+  },
+  {
+    "_id": "P-IN-IND-002",
+    "kind": "INDIVIDUAL",
+    "name": "Ananya Deshpande",
+    "address": {
+      "street": "7 Prabhat Road",
+      "town": "Pune",
+      "state": "Maharashtra",
+      "postcode": "411004",
+      "country": "IN"
+    },
+    "account_number": "900000001002",
+    "ifsc_ref": "ZZBK0000101",
+    "bic_ref": null,
+    "tags": [
+      "clean",
+      "domestic"
+    ],
+    "synthetic": true,
+    "dob": "1992-09-23",
+    "nationality": "IN"
+  },
+  {
+    "_id": "P-IN-IND-003",
+    "kind": "INDIVIDUAL",
+    "name": "Priya Nair",
+    "address": {
+      "street": "22 MG Road, Ernakulam",
+      "town": "Kochi",
+      "state": "Kerala",
+      "postcode": "682016",
+      "country": "IN"
+    },
+    "account_number": "900000001003",
+    "ifsc_ref": "ZZCB0000201",
+    "bic_ref": null,
+    "tags": [
+      "clean",
+      "domestic"
+    ],
+    "synthetic": true,
+    "dob": "1988-12-05",
+    "nationality": "IN"
+  },
+  {
+    "_id": "P-IN-IND-004",
+    "kind": "INDIVIDUAL",
+    "name": "Suresh Iyer",
+    "address": {
+      "street": "5 TTK Road, Alwarpet",
+      "town": "Chennai",
+      "state": "Tamil Nadu",
+      "postcode": "600018",
+      "country": "IN"
+    },
+    "account_number": "900000001004",
+    "ifsc_ref": "FICT0002002",
+    "bic_ref": null,
+    "tags": [
+      "clean",
+      "domestic"
+    ],
+    "synthetic": true,
+    "dob": "1979-06-30",
+    "nationality": "IN"
+  },
+  {
+    "_id": "P-IN-ORG-001",
+    "kind": "ORGANISATION",
+    "name": "Sahyadri Textiles Pvt Ltd",
+    "address": {
+      "street": "Plot 18, Bhosari MIDC",
+      "town": "Pune",
+      "state": "Maharashtra",
+      "postcode": "411026",
+      "country": "IN"
+    },
+    "account_number": "900000002001",
+    "ifsc_ref": "ZZBK0000101",
+    "bic_ref": "FICTINBB",
+    "tags": [
+      "clean",
+      "domestic",
+      "cross_border"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-IN-ORG-002",
+    "kind": "ORGANISATION",
+    "name": "Konkan Agro Exports Pvt Ltd",
+    "address": {
+      "street": "Survey 42, Mirjole MIDC",
+      "town": "Ratnagiri",
+      "state": "Maharashtra",
+      "postcode": "415639",
+      "country": "IN"
+    },
+    "account_number": "900000002002",
+    "ifsc_ref": "FICT0001001",
+    "bic_ref": "FICTINBB",
+    "tags": [
+      "clean",
+      "domestic",
+      "cross_border"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-IN-ORG-003",
+    "kind": "ORGANISATION",
+    "name": "Deccan Software Services LLP",
+    "address": {
+      "street": "Level 4, Cyber Towers, HITEC City",
+      "town": "Hyderabad",
+      "state": "Telangana",
+      "postcode": "500081",
+      "country": "IN"
+    },
+    "account_number": "900000002003",
+    "ifsc_ref": "FICT0002002",
+    "bic_ref": "FICTINBB",
+    "tags": [
+      "clean",
+      "domestic",
+      "cross_border"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-IN-ORG-004",
+    "kind": "ORGANISATION",
+    "name": "Apex Petrochemicals Ltd",
+    "address": {
+      "street": "Nariman Bhavan, Nariman Point",
+      "town": "Mumbai",
+      "state": "Maharashtra",
+      "postcode": "400021",
+      "country": "IN"
+    },
+    "account_number": "900000002004",
+    "ifsc_ref": "FICT0001001",
+    "bic_ref": "FICTINBB",
+    "tags": [
+      "clean",
+      "domestic",
+      "cross_border"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-IN-ORG-005",
+    "kind": "ORGANISATION",
+    "name": "Global Trading Corp",
+    "address": {
+      "street": "12 Ashram Road",
+      "town": "Ahmedabad",
+      "state": "Gujarat",
+      "postcode": "380009",
+      "country": "IN"
+    },
+    "account_number": "900000002005",
+    "ifsc_ref": "ZZBK0000101",
+    "bic_ref": "FICTINBB",
+    "tags": [
+      "clean",
+      "domestic",
+      "cross_border"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-IN-ORG-006",
+    "kind": "ORGANISATION",
+    "name": "Konkan Kitchenware Pvt Ltd",
+    "address": {
+      "street": "33 Baner Road",
+      "town": "Pune",
+      "state": "Maharashtra",
+      "postcode": "411045",
+      "country": "IN"
+    },
+    "account_number": "900000002006",
+    "ifsc_ref": "ZZCB0000201",
+    "bic_ref": null,
+    "tags": [
+      "clean",
+      "domestic"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-IN-ORG-007",
+    "kind": "ORGANISATION",
+    "name": "Rasoi Cutlery Works",
+    "address": {
+      "street": "9 Civil Lines",
+      "town": "Moradabad",
+      "state": "Uttar Pradesh",
+      "postcode": "244001",
+      "country": "IN"
+    },
+    "account_number": "900000002007",
+    "ifsc_ref": "FICT0002002",
+    "bic_ref": null,
+    "tags": [
+      "clean",
+      "domestic"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-IN-ORG-008",
+    "kind": "ORGANISATION",
+    "name": "Bhoomi Agro Traders",
+    "address": {
+      "street": "4 Dwarka Circle",
+      "town": "Nashik",
+      "state": "Maharashtra",
+      "postcode": "422011",
+      "country": "IN"
+    },
+    "account_number": "900000002008",
+    "ifsc_ref": "FICT0009901",
+    "bic_ref": null,
+    "tags": [
+      "clean_name",
+      "restricted_bank"
+    ],
+    "synthetic": true,
+    "notes": "Party itself is clean; its bank IFSC is restricted (SC-L1-01)."
+  },
+  {
+    "_id": "P-SG-ORG-001",
+    "kind": "ORGANISATION",
+    "name": "Marina Bay Components Pte Ltd",
+    "address": {
+      "street": "8 Marina View",
+      "town": "Singapore",
+      "state": null,
+      "postcode": "018960",
+      "country": "SG"
+    },
+    "account_number": "800000003001",
+    "ifsc_ref": null,
+    "bic_ref": "ZZSGSGSG",
+    "tags": [
+      "clean",
+      "cross_border"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-GB-ORG-001",
+    "kind": "ORGANISATION",
+    "name": "Thames Precision Tools Ltd",
+    "address": {
+      "street": "40 Bankside",
+      "town": "London",
+      "state": null,
+      "postcode": "SE1 9JE",
+      "country": "GB"
+    },
+    "account_number": "800000003002",
+    "ifsc_ref": null,
+    "bic_ref": "ZZLDGB2L",
+    "tags": [
+      "clean",
+      "cross_border"
+    ],
+    "synthetic": true
+  },
+  {
+    "_id": "P-AE-ORG-001",
+    "kind": "ORGANISATION",
+    "name": "Al-Safa Freight Forwarders FZE",
+    "address": {
+      "street": "Jebel Ali Free Zone, South 3",
+      "town": "Dubai",
+      "state": null,
+      "postcode": "00000",
+      "country": "AE"
+    },
+    "account_number": "800000003003",
+    "ifsc_ref": null,
+    "bic_ref": "ZZDBAEAD",
+    "tags": [
+      "clean_name",
+      "cross_border"
+    ],
+    "synthetic": true,
+    "notes": "Clean name; used with the Tehran Street narrative (SC-L3-02)."
+  },
+  {
+    "_id": "P-RU-ORG-001",
+    "kind": "ORGANISATION",
+    "name": "Volga Heavy Industries LLC",
+    "address": {
+      "street": "15 Leninsky Prospekt",
+      "town": "Moscow",
+      "state": null,
+      "postcode": "119071",
+      "country": "RU"
+    },
+    "account_number": "800000003004",
+    "ifsc_ref": null,
+    "bic_ref": "ZZVLRUMM",
+    "tags": [
+      "clean_name",
+      "cross_border",
+      "high_risk_country"
+    ],
+    "synthetic": true,
+    "notes": "Must stay below 0.85 similarity to decoy POC-ENT-004 Volkov Maritime Holdings."
+  },
+  {
+    "_id": "P-IR-ORG-001",
+    "kind": "ORGANISATION",
+    "name": "Kavir Handicrafts Co",
+    "address": {
+      "street": "21 Chaharbagh Street",
+      "town": "Isfahan",
+      "state": null,
+      "postcode": "81000",
+      "country": "IR"
+    },
+    "account_number": "800000003005",
+    "ifsc_ref": null,
+    "bic_ref": "PSPLIRTH",
+    "tags": [
+      "sanctioned_country"
+    ],
+    "synthetic": true,
+    "notes": "Located in IR and banks with banned BIC PSPLIRTH (SC-L1-04)."
+  },
+  {
+    "_id": "P-HIT-ENT-002",
+    "kind": "ORGANISATION",
+    "name": "Nightfall Logistics Pvt Ltd",
+    "address": {
+      "street": "18 Strand Road",
+      "town": "Kolkata",
+      "state": "West Bengal",
+      "postcode": "700001",
+      "country": "IN"
+    },
+    "account_number": "900000004001",
+    "ifsc_ref": "FICT0003003",
+    "bic_ref": "FICTINBB",
+    "tags": [
+      "listed_exact"
+    ],
+    "synthetic": true,
+    "watchlist_ref": "POC-ENT-002",
+    "notes": "Normalises to NIGHTFALL LOGISTICS = listed primary name (S1-R01)."
+  },
+  {
+    "_id": "P-HIT-ENT-002N",
+    "kind": "ORGANISATION",
+    "name": "Nightfal Logistic Pvt Ltd",
+    "address": {
+      "street": "18 Strand Road",
+      "town": "Kolkata",
+      "state": "West Bengal",
+      "postcode": "700001",
+      "country": "IN"
+    },
+    "account_number": "900000004002",
+    "ifsc_ref": "FICT0003003",
+    "bic_ref": null,
+    "tags": [
+      "listed_near"
+    ],
+    "synthetic": true,
+    "watchlist_ref": "POC-ENT-002",
+    "notes": "Near match; city and country match the listed entry (S2-R01)."
+  },
+  {
+    "_id": "P-HIT-ENT-003N",
+    "kind": "ORGANISATION",
+    "name": "Cresent Star Trading Co",
+    "address": {
+      "street": "Industrial Area 6",
+      "town": "Sharjah",
+      "state": null,
+      "postcode": "00000",
+      "country": "AE"
+    },
+    "account_number": "800000004003",
+    "ifsc_ref": null,
+    "bic_ref": "ZZSHAEAS",
+    "tags": [
+      "listed_near"
+    ],
+    "synthetic": true,
+    "watchlist_ref": "POC-ENT-003",
+    "notes": "Missing 'c' vs Crescent Star Trading LLC; city and country match (TC-06)."
+  },
+  {
+    "_id": "P-L2-IND-001",
+    "kind": "INDIVIDUAL",
+    "name": "Mohd Abdul Hafiz",
+    "address": {
+      "street": "Plot 42, Road No 12, Banjara Hills",
+      "town": "Hyderabad",
+      "state": "Telangana",
+      "postcode": "500034",
+      "country": "IN"
+    },
+    "account_number": "900000005001",
+    "ifsc_ref": "FICT0002002",
+    "bic_ref": null,
+    "tags": [
+      "translit_different_person"
+    ],
+    "synthetic": true,
+    "watchlist_ref": "POC-IND-001",
+    "dob": "1991-07-14",
+    "nationality": "IN",
+    "place_of_birth": "Hyderabad",
+    "notes": "Transliteration variant of POC-IND-001; DOB, nationality and city all differ (TC-02)."
+  },
+  {
+    "_id": "P-L2-IND-002",
+    "kind": "INDIVIDUAL",
+    "name": "Mohamed Abdul Hafiz",
+    "address": {
+      "street": "11 Koregaon Park Lane 5",
+      "town": "Pune",
+      "state": "Maharashtra",
+      "postcode": "411001",
+      "country": "IN"
+    },
+    "account_number": "900000005002",
+    "ifsc_ref": "ZZBK0000101",
+    "bic_ref": "FICTINBB",
+    "tags": [
+      "translit_different_person"
+    ],
+    "synthetic": true,
+    "watchlist_ref": "POC-IND-001",
+    "dob": "1988-05-02",
+    "nationality": "IN",
+    "place_of_birth": "Pune",
+    "notes": "Variant group match, not an exact alias; DOB, nationality and city differ."
+  },
+  {
+    "_id": "P-STRIP-001",
+    "kind": "ORGANISATION",
+    "name": "XXXX",
+    "address": {
+      "street": "Unit 3, Sector 5",
+      "town": "Navi Mumbai",
+      "state": "Maharashtra",
+      "postcode": "400703",
+      "country": "IN"
+    },
+    "account_number": "900000006001",
+    "ifsc_ref": "FICT0001001",
+    "bic_ref": "FICTINBB",
+    "tags": [
+      "stripping"
+    ],
+    "synthetic": true,
+    "notes": "Filler value in name: S1-R05 stripping anomaly. Valid syntax on purpose."
+  }
+]

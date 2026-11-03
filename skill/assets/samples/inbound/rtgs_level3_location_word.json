@@ -1,0 +1,53 @@
+{
+  "event_id": "019a3f5e-2c10-7a01-8b10-000000000006",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NS1NF",
+  "causation_id": null,
+  "payment_id": "pay_01K7RQ8X2M00000000003NS1NF",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:06:00.006Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4706-00f067aa0ba90206-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "ZZCBR52026101700000006",
+    "format": "RTGS",
+    "format_version": "POC-RTGS-1.0",
+    "channel": "DOMESTIC",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "315000.00",
+      "currency": "INR"
+    },
+    "content_type": "application/json",
+    "raw_message": {
+      "message_type": "R41",
+      "utr": "ZZCBR52026101700000006",
+      "value_date": "2026-10-17",
+      "amount": "315000.00",
+      "currency": "INR",
+      "sender": {
+        "ifsc": "ZZCB0000201",
+        "account_type": "10",
+        "account_number": "900000002006",
+        "name": "Konkan Kitchenware Pvt Ltd",
+        "address": "33 Baner Road, Pune, Maharashtra 411045, IN"
+      },
+      "beneficiary": {
+        "ifsc": "FICT0002002",
+        "account_type": "10",
+        "account_number": "900000002007",
+        "name": "Rasoi Cutlery Works",
+        "address": "9 Civil Lines, Moradabad, Uttar Pradesh 244001, IN"
+      },
+      "sender_to_receiver_info": "Payment for Damascus steel chef knives"
+    },
+    "batch_id": "bat_01K7RQ8X0000000000000000AB",
+    "synthetic": true,
+    "simplified": true
+  }
+}

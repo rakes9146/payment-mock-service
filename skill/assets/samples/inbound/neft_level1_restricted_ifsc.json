@@ -1,0 +1,53 @@
+{
+  "event_id": "019a3f5e-2c10-7a01-8b10-000000000003",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NRAF2",
+  "causation_id": null,
+  "payment_id": "pay_01K7RQ8X2M00000000003NRAF2",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:03:00.003Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4703-00f067aa0ba90203-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "ZZBKN26290000003",
+    "format": "NEFT",
+    "format_version": "POC-NEFT-1.0",
+    "channel": "DOMESTIC",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "96000.00",
+      "currency": "INR"
+    },
+    "content_type": "application/json",
+    "raw_message": {
+      "message_type": "N06",
+      "utr": "ZZBKN26290000003",
+      "transaction_date": "2026-10-17",
+      "amount": "96000.00",
+      "currency": "INR",
+      "sender": {
+        "ifsc": "ZZBK0000101",
+        "account_type": "10",
+        "account_number": "900000002005",
+        "name": "Global Trading Corp",
+        "address": "12 Ashram Road, Ahmedabad, Gujarat 380009, IN"
+      },
+      "beneficiary": {
+        "ifsc": "FICT0009901",
+        "account_type": "10",
+        "account_number": "900000002008",
+        "name": "Bhoomi Agro Traders",
+        "address": "4 Dwarka Circle, Nashik, Maharashtra 422011, IN"
+      },
+      "remittance_info": "Supply of onion seed lot 77"
+    },
+    "batch_id": "bat_01K7RQ8X0000000000000000AB",
+    "synthetic": true,
+    "simplified": true
+  }
+}

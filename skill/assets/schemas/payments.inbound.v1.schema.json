@@ -1,0 +1,661 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sanctions-poc:schema:payments.inbound.v1:1.0.0",
+  "title": "PaymentSubmitted (payments.inbound.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "correlation_id",
+    "causation_id",
+    "payment_id",
+    "screening_request_id",
+    "producer",
+    "timestamp",
+    "schema_version",
+    "trace_context",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv7, unique per event"
+    },
+    "event_type": {
+      "const": "PaymentSubmitted"
+    },
+    "event_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "description": "Equals payment_id for the whole lifecycle"
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "event_id of the triggering event; null for the first event"
+    },
+    "payment_id": {
+      "type": "string",
+      "pattern": "^pay_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "screening_request_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "producer": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+@\\d+\\.\\d+\\.\\d+$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "description": "RFC 3339 UTC with milliseconds and Z"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "trace_context": {
+      "type": "object",
+      "required": [
+        "traceparent"
+      ],
+      "properties": {
+        "traceparent": {
+          "type": "string",
+          "pattern": "^00-[0-9a-f]{32}-[0-9a-f]{16}-0[01]$"
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_system",
+        "txn_ref",
+        "format",
+        "format_version",
+        "channel",
+        "direction",
+        "amount",
+        "content_type",
+        "raw_message",
+        "batch_id",
+        "synthetic",
+        "simplified"
+      ],
+      "properties": {
+        "source_system": {
+          "const": "MOCK"
+        },
+        "txn_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 35
+        },
+        "format": {
+          "enum": [
+            "NEFT",
+            "RTGS",
+            "MT103",
+            "PACS008"
+          ]
+        },
+        "format_version": {
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "DOMESTIC",
+            "CROSS_BORDER"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "INWARD",
+            "OUTWARD"
+          ]
+        },
+        "amount": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "currency"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "^\\d{1,15}\\.\\d{2}$",
+              "description": "Decimal string, never a float"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            }
+          }
+        },
+        "content_type": {
+          "enum": [
+            "application/json",
+            "text/x-swift-mt",
+            "application/xml"
+          ]
+        },
+        "raw_message": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "message_type",
+                "utr",
+                "transaction_date",
+                "amount",
+                "currency",
+                "sender",
+                "beneficiary",
+                "remittance_info"
+              ],
+              "properties": {
+                "message_type": {
+                  "const": "N06"
+                },
+                "utr": {
+                  "type": "string"
+                },
+                "transaction_date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "amount": {
+                  "type": "string"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "sender": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "ifsc",
+                    "account_type",
+                    "account_number",
+                    "name",
+                    "address"
+                  ],
+                  "properties": {
+                    "ifsc": {
+                      "type": "string"
+                    },
+                    "account_type": {
+                      "type": "string"
+                    },
+                    "account_number": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "beneficiary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "ifsc",
+                    "account_type",
+                    "account_number",
+                    "name",
+                    "address"
+                  ],
+                  "properties": {
+                    "ifsc": {
+                      "type": "string"
+                    },
+                    "account_type": {
+                      "type": "string"
+                    },
+                    "account_number": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "remittance_info": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "message_type",
+                "utr",
+                "value_date",
+                "amount",
+                "currency",
+                "sender",
+                "beneficiary",
+                "sender_to_receiver_info"
+              ],
+              "properties": {
+                "message_type": {
+                  "const": "R41"
+                },
+                "utr": {
+                  "type": "string"
+                },
+                "value_date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "amount": {
+                  "type": "string"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "sender": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "ifsc",
+                    "account_type",
+                    "account_number",
+                    "name",
+                    "address"
+                  ],
+                  "properties": {
+                    "ifsc": {
+                      "type": "string"
+                    },
+                    "account_type": {
+                      "type": "string"
+                    },
+                    "account_number": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "beneficiary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "ifsc",
+                    "account_type",
+                    "account_number",
+                    "name",
+                    "address"
+                  ],
+                  "properties": {
+                    "ifsc": {
+                      "type": "string"
+                    },
+                    "account_type": {
+                      "type": "string"
+                    },
+                    "account_number": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "address": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "sender_to_receiver_info": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "batch_id": {
+          "type": "string",
+          "pattern": "^bat_[0-9A-HJKMNP-TV-Z]{26}$"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "simplified": {
+          "const": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "NEFT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "raw_message": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "message_type",
+                  "utr",
+                  "transaction_date",
+                  "amount",
+                  "currency",
+                  "sender",
+                  "beneficiary",
+                  "remittance_info"
+                ],
+                "properties": {
+                  "message_type": {
+                    "const": "N06"
+                  },
+                  "utr": {
+                    "type": "string"
+                  },
+                  "transaction_date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "amount": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "sender": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "ifsc",
+                      "account_type",
+                      "account_number",
+                      "name",
+                      "address"
+                    ],
+                    "properties": {
+                      "ifsc": {
+                        "type": "string"
+                      },
+                      "account_type": {
+                        "type": "string"
+                      },
+                      "account_number": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "address": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "beneficiary": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "ifsc",
+                      "account_type",
+                      "account_number",
+                      "name",
+                      "address"
+                    ],
+                    "properties": {
+                      "ifsc": {
+                        "type": "string"
+                      },
+                      "account_type": {
+                        "type": "string"
+                      },
+                      "account_number": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "address": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "remittance_info": {
+                    "type": "string"
+                  }
+                }
+              },
+              "content_type": {
+                "const": "application/json"
+              },
+              "channel": {
+                "const": "DOMESTIC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "RTGS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "raw_message": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "message_type",
+                  "utr",
+                  "value_date",
+                  "amount",
+                  "currency",
+                  "sender",
+                  "beneficiary",
+                  "sender_to_receiver_info"
+                ],
+                "properties": {
+                  "message_type": {
+                    "const": "R41"
+                  },
+                  "utr": {
+                    "type": "string"
+                  },
+                  "value_date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "amount": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "sender": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "ifsc",
+                      "account_type",
+                      "account_number",
+                      "name",
+                      "address"
+                    ],
+                    "properties": {
+                      "ifsc": {
+                        "type": "string"
+                      },
+                      "account_type": {
+                        "type": "string"
+                      },
+                      "account_number": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "address": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "beneficiary": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "ifsc",
+                      "account_type",
+                      "account_number",
+                      "name",
+                      "address"
+                    ],
+                    "properties": {
+                      "ifsc": {
+                        "type": "string"
+                      },
+                      "account_type": {
+                        "type": "string"
+                      },
+                      "account_number": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "address": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "sender_to_receiver_info": {
+                    "type": "string"
+                  }
+                }
+              },
+              "content_type": {
+                "const": "application/json"
+              },
+              "channel": {
+                "const": "DOMESTIC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "MT103"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "raw_message": {
+                "type": "string",
+                "pattern": "^\\{1:F01"
+              },
+              "content_type": {
+                "const": "text/x-swift-mt"
+              },
+              "channel": {
+                "const": "CROSS_BORDER"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "PACS008"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "raw_message": {
+                "type": "string",
+                "pattern": "^<\\?xml"
+              },
+              "content_type": {
+                "const": "application/xml"
+              },
+              "channel": {
+                "const": "CROSS_BORDER"
+              }
+            }
+          }
+        }
+      ],
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "scenario"
+            ]
+          },
+          {
+            "required": [
+              "scenario_id"
+            ]
+          },
+          {
+            "required": [
+              "category"
+            ]
+          },
+          {
+            "required": [
+              "expected"
+            ]
+          },
+          {
+            "required": [
+              "expected_outcome"
+            ]
+          },
+          {
+            "required": [
+              "test_case"
+            ]
+          }
+        ]
+      },
+      "description": "Test labels (scenario, category, expected outcome) must never appear here."
+    }
+  }
+}

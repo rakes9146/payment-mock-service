@@ -1,0 +1,53 @@
+{
+  "event_id": "019a3f5e-2c10-7a01-8b10-000000000004",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NRJ6H",
+  "causation_id": null,
+  "payment_id": "pay_01K7RQ8X2M00000000003NRJ6H",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:04:00.004Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4704-00f067aa0ba90204-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "ZZBKR52026101700000004",
+    "format": "RTGS",
+    "format_version": "POC-RTGS-1.0",
+    "channel": "DOMESTIC",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "1250000.00",
+      "currency": "INR"
+    },
+    "content_type": "application/json",
+    "raw_message": {
+      "message_type": "R41",
+      "utr": "ZZBKR52026101700000004",
+      "value_date": "2026-10-17",
+      "amount": "1250000.00",
+      "currency": "INR",
+      "sender": {
+        "ifsc": "ZZBK0000101",
+        "account_type": "10",
+        "account_number": "900000002001",
+        "name": "Sahyadri Textiles Pvt Ltd",
+        "address": "Plot 18, Bhosari MIDC, Pune, Maharashtra 411026, IN"
+      },
+      "beneficiary": {
+        "ifsc": "FICT0002002",
+        "account_type": "10",
+        "account_number": "900000002003",
+        "name": "Deccan Software Services LLP",
+        "address": "Level 4, Cyber Towers, HITEC City, Hyderabad, Telangana 500081, IN"
+      },
+      "sender_to_receiver_info": "Supply of cotton yarn PO 5531"
+    },
+    "batch_id": "bat_01K7RQ8X0000000000000000AB",
+    "synthetic": true,
+    "simplified": true
+  }
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "_id": "NEFT",
+    "format_version": "POC-NEFT-1.0",
+    "channel": "DOMESTIC",
+    "content_type": "application/json",
+    "currency": [
+      "INR"
+    ],
+    "amount_range": {
+      "min": "500.00",
+      "max": "190000.00"
+    },
+    "free_text_field": "remittance_info",
+    "free_text_max": 140,
+    "notes": "Simplified JSON modelled on SFMS NEFT N06 fields. Not production-valid."
+  },
+  {
+    "_id": "RTGS",
+    "format_version": "POC-RTGS-1.0",
+    "channel": "DOMESTIC",
+    "content_type": "application/json",
+    "currency": [
+      "INR"
+    ],
+    "amount_range": {
+      "min": "200000.00",
+      "max": "5000000.00"
+    },
+    "min_amount": "200000.00",
+    "free_text_field": "sender_to_receiver_info",
+    "free_text_max": 140,
+    "notes": "Simplified JSON modelled on SFMS RTGS customer transfer fields. Not production-valid."
+  },
+  {
+    "_id": "MT103",
+    "format_version": "POC-MT103-1.0",
+    "channel": "CROSS_BORDER",
+    "content_type": "text/x-swift-mt",
+    "currency": [
+      "USD",
+      "EUR",
+      "GBP",
+      "AED",
+      "SGD"
+    ],
+    "amount_range": {
+      "min": "1000.00",
+      "max": "250000.00"
+    },
+    "line_max": 35,
+    "free_text_field": ":70:",
+    "free_text_lines": 4,
+    "notes": "Legacy / contingency format (retired for cross-border instructions Nov 2025). Blocks 1-4, CRLF line endings."
+  },
+  {
+    "_id": "PACS008",
+    "format_version": "pacs.008.001.08",
+    "channel": "CROSS_BORDER",
+    "content_type": "application/xml",
+    "currency": [
+      "USD",
+      "EUR",
+      "GBP",
+      "AED",
+      "SGD"
+    ],
+    "amount_range": {
+      "min": "1000.00",
+      "max": "250000.00"
+    },
+    "namespace": "urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08",
+    "free_text_field": "RmtInf/Ustrd",
+    "free_text_max": 140,
+    "notes": "CBPR+-style subset. Optional XSD validation if the official XSD is provided."
+  }
+]

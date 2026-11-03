@@ -1,0 +1,53 @@
+{
+  "event_id": "019a3f5e-2c10-7a01-8b10-000000000002",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NR2QK",
+  "causation_id": null,
+  "payment_id": "pay_01K7RQ8X2M00000000003NR2QK",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:02:00.002Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4702-00f067aa0ba90202-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "FICTN26290000002",
+    "format": "NEFT",
+    "format_version": "POC-NEFT-1.0",
+    "channel": "DOMESTIC",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "48500.00",
+      "currency": "INR"
+    },
+    "content_type": "application/json",
+    "raw_message": {
+      "message_type": "N06",
+      "utr": "FICTN26290000002",
+      "transaction_date": "2026-10-17",
+      "amount": "48500.00",
+      "currency": "INR",
+      "sender": {
+        "ifsc": "FICT0001001",
+        "account_type": "10",
+        "account_number": "900000001001",
+        "name": "Ravi Kumar",
+        "address": "14 Hill Road, Bandra West, Mumbai, Maharashtra 400050, IN"
+      },
+      "beneficiary": {
+        "ifsc": "FICT0002002",
+        "account_type": "10",
+        "account_number": "900000005001",
+        "name": "Mohd Abdul Hafiz",
+        "address": "Plot 42, Road No 12, Banjara Hills, Hyderabad, Telangana 500034, IN"
+      },
+      "remittance_info": "Payment for consulting fees September 2026"
+    },
+    "batch_id": "bat_01K7RQ8X0000000000000000AB",
+    "synthetic": true,
+    "simplified": true
+  }
+}

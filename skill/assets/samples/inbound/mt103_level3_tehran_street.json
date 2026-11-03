@@ -1,0 +1,32 @@
+{
+  "event_id": "019a3f5e-2c10-7a01-8b10-000000000008",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NSH4D",
+  "causation_id": null,
+  "payment_id": "pay_01K7RQ8X2M00000000003NSH4D",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:08:00.008Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4708-00f067aa0ba90208-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "MT26101700000008",
+    "format": "MT103",
+    "format_version": "POC-MT103-1.0",
+    "channel": "CROSS_BORDER",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "18450.00",
+      "currency": "USD"
+    },
+    "content_type": "text/x-swift-mt",
+    "raw_message": "{1:F01FICTINBBAXXX0000000000}{2:I103ZZDBAEADXXXXN}{3:{121:5f0c2a7e-3b1d-4c8e-9a08-6d2f1e0b0008}}{4:\r\n:20:MT26101700000008\r\n:23B:CRED\r\n:32A:261017USD18450,00\r\n:50K:/900000002005\r\nGLOBAL TRADING CORP\r\n12 ASHRAM ROAD\r\nAHMEDABAD 380009\r\nIN\r\n:52A:FICTINBBXXX\r\n:57A:ZZDBAEADXXX\r\n:59:/800000003003\r\nAL-SAFA FREIGHT FORWARDERS FZE\r\nJEBEL ALI FREE ZONE, SOUTH 3\r\nDUBAI 00000\r\nAE\r\n:70:FREIGHT CHARGES CONTAINER 4021 VIA\r\nTEHRAN STREET HUB DUBAI\r\n:71A:SHA\r\n-}",
+    "batch_id": "bat_01K7RQ8X0000000000000000AB",
+    "synthetic": true,
+    "simplified": true
+  }
+}

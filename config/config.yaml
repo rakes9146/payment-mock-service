@@ -1,0 +1,54 @@
+app:
+  name: payment-mock
+  instance_id: mock-1
+  run_mode: all            # all | producer | consumer
+  log_level: INFO
+generation:
+  enabled: true
+  interval_seconds: 10
+  per_format_count: 5
+  formats: [NEFT, RTGS, MT103, PACS008]
+  category_mode: round_robin   # round_robin | weighted
+  round_robin_plan: [CLEAN, CLEAN, LEVEL_1_BASE, LEVEL_2_ADVANCED, LEVEL_3_HUMAN_REVIEW]
+  weights: {CLEAN: 0.4, LEVEL_1_BASE: 0.2, LEVEL_2_ADVANCED: 0.2, LEVEL_3_HUMAN_REVIEW: 0.2, INVALID: 0.0}
+  include_invalid: false
+  duplicate_rate: 0.0
+  random_seed: null
+  max_ticks: null
+kafka:
+  bootstrap_servers: localhost:9092
+  client_id: payment-mock
+  security_protocol: PLAINTEXT
+  sasl_mechanism: SCRAM-SHA-512
+  sasl_username: null
+  ssl_ca_location: null
+producer:
+  enabled: true
+  topic: payments.inbound.v1
+  acks: all
+  enable_idempotence: true
+  linger_ms: 0
+  compression_type: none
+  delivery_timeout_ms: 30000
+  flush_timeout_seconds: 10
+consumer:
+  enabled: true
+  topic: payment.status.v1
+  group_id: payment-mock-status
+  auto_offset_reset: earliest
+  enable_auto_commit: false
+  session_timeout_ms: 45000
+  max_poll_interval_ms: 300000
+  poll_timeout_seconds: 1.0
+  dlq_topic: payment.status.dlq.v1
+outbox:
+  relay_interval_seconds: 2
+  stale_after_seconds: 2
+  batch_size: 100
+mongo:
+  uri: mongodb://localhost:27017/?replicaSet=rs0&directConnection=true
+  database: mockdb
+  server_selection_timeout_ms: 5000
+stub_orchestrator:
+  enabled: false
+  delay_ms: 200

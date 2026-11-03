@@ -1,0 +1,29 @@
+{
+  "event_id": "019a3f60-11a0-7b02-9c20-000000000009",
+  "event_type": "PaymentStatusChanged",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NQV04",
+  "causation_id": "019a3f5f-0000-7000-8000-000000000009",
+  "payment_id": "pay_01K7RQ8X2M00000000003NQV04",
+  "screening_request_id": null,
+  "producer": "orchestrator@2.0.0",
+  "timestamp": "2026-10-17T04:39:00.009Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4749-00f067aa0ba90249-01"
+  },
+  "payload": {
+    "txn_ref": "FICTN26290000001",
+    "source_system": "MOCK",
+    "state": "VALIDATION_FAILED",
+    "previous_state": "BASE_SCREENING",
+    "is_terminal": true,
+    "disposition": null,
+    "reason_code": "V-IFSC-FORMAT",
+    "screening_outcome": null,
+    "review_tier": null,
+    "payment_version": 3,
+    "alert_id": null,
+    "applied_decision_id": null
+  }
+}

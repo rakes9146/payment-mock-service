@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sanctions-poc:schema:payment.status.v1:1.0.0",
+  "title": "PaymentStatusChanged (payment.status.v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "correlation_id",
+    "causation_id",
+    "payment_id",
+    "screening_request_id",
+    "producer",
+    "timestamp",
+    "schema_version",
+    "trace_context",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "UUIDv7, unique per event"
+    },
+    "event_type": {
+      "const": "PaymentStatusChanged"
+    },
+    "event_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "description": "Equals payment_id for the whole lifecycle"
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "event_id of the triggering event; null for the first event"
+    },
+    "payment_id": {
+      "type": "string",
+      "pattern": "^pay_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "screening_request_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "producer": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+@\\d+\\.\\d+\\.\\d+$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "description": "RFC 3339 UTC with milliseconds and Z"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "trace_context": {
+      "type": "object",
+      "required": [
+        "traceparent"
+      ],
+      "properties": {
+        "traceparent": {
+          "type": "string",
+          "pattern": "^00-[0-9a-f]{32}-[0-9a-f]{16}-0[01]$"
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "txn_ref",
+        "source_system",
+        "state",
+        "previous_state",
+        "is_terminal",
+        "disposition",
+        "reason_code",
+        "screening_outcome",
+        "review_tier",
+        "payment_version",
+        "alert_id",
+        "applied_decision_id"
+      ],
+      "properties": {
+        "txn_ref": {
+          "type": "string"
+        },
+        "source_system": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "RECEIVED",
+            "VALIDATION_FAILED",
+            "BASE_SCREENING",
+            "ADVANCED_SCREENING",
+            "AI_SCREENING",
+            "SCREENING",
+            "AI_REVIEW",
+            "SCREENING_INCOMPLETE",
+            "REVIEW_PENDING_L2",
+            "REVIEW_PENDING_L3",
+            "RFI_PENDING",
+            "RELEASED",
+            "REJECTED",
+            "BLOCKED",
+            "PROCESSING_ERROR"
+          ]
+        },
+        "previous_state": {
+          "enum": [
+            "RECEIVED",
+            "VALIDATION_FAILED",
+            "BASE_SCREENING",
+            "ADVANCED_SCREENING",
+            "AI_SCREENING",
+            "SCREENING",
+            "AI_REVIEW",
+            "SCREENING_INCOMPLETE",
+            "REVIEW_PENDING_L2",
+            "REVIEW_PENDING_L3",
+            "RFI_PENDING",
+            "RELEASED",
+            "REJECTED",
+            "BLOCKED",
+            "PROCESSING_ERROR",
+            null
+          ]
+        },
+        "is_terminal": {
+          "type": "boolean"
+        },
+        "disposition": {
+          "enum": [
+            "RELEASE",
+            "RFI",
+            "REJECT",
+            "BLOCK",
+            null
+          ]
+        },
+        "reason_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "RR04 for reject, SANCTIONS_BLOCK for block, RFI_RAISED, or a validation code"
+        },
+        "screening_outcome": {
+          "enum": [
+            "NO_MATCH_IDENTIFIED",
+            "POTENTIAL_MATCH",
+            "LIKELY_MATCH_REQUIRES_REVIEW",
+            "INCONCLUSIVE",
+            "CONFIRMED_MATCH_AFTER_AUTHORIZED_REVIEW",
+            null
+          ]
+        },
+        "review_tier": {
+          "enum": [
+            "NONE",
+            "ANALYST",
+            "OFFICER",
+            null
+          ]
+        },
+        "ai_level": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "payment_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alert_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "applied_decision_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

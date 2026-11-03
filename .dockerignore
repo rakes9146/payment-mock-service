@@ -1,0 +1,10 @@
+.venv
+.git
+__pycache__
+*.pyc
+tests
+.env
+.pytest_cache
+.mypy_cache
+.ruff_cache
+config/config.local.yaml

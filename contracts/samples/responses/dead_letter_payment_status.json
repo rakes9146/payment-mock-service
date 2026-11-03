@@ -1,0 +1,26 @@
+{
+  "event_id": "019a3f61-22b0-7c03-8d30-000000000001",
+  "event_type": "DeadLettered",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NQV04",
+  "causation_id": "019a3f60-11a0-7b02-9c20-000000000002",
+  "payment_id": "pay_01K7RQ8X2M00000000003NQV04",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:45:00.000Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4760-00f067aa0ba90260-01"
+  },
+  "payload": {
+    "original_topic": "payment.status.v1",
+    "original_partition": 1,
+    "original_offset": 8812,
+    "consumer_group": "payment-mock-status",
+    "error_class": "SCHEMA_VALIDATION",
+    "error_detail": "payload.state: 'RELEASD' is not one of the allowed values",
+    "attempts": 1,
+    "retryable": false,
+    "original_value_base64": "eyJldmVudF90eXBlIjoiUGF5bWVudFN0YXR1c0NoYW5nZWQiLC4uLn0="
+  }
+}

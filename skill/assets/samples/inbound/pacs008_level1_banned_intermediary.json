@@ -1,0 +1,32 @@
+{
+  "event_id": "019a3f5e-2c10-7a01-8b10-000000000011",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NT8AT",
+  "causation_id": null,
+  "payment_id": "pay_01K7RQ8X2M00000000003NT8AT",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:11:00.011Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4711-00f067aa0ba90211-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "TX2026101700000011",
+    "format": "PACS008",
+    "format_version": "pacs.008.001.08",
+    "channel": "CROSS_BORDER",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "182500.00",
+      "currency": "USD"
+    },
+    "content_type": "application/xml",
+    "raw_message": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Document xmlns=\"urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08\"><FIToFICstmrCdtTrf><GrpHdr><MsgId>FICTINBB20261017000011</MsgId><CreDtTm>2026-10-17T09:41:00+05:30</CreDtTm><NbOfTxs>1</NbOfTxs><SttlmInf><SttlmMtd>INDA</SttlmMtd></SttlmInf></GrpHdr><CdtTrfTxInf><PmtId><InstrId>INSTR-20261017-000011</InstrId><EndToEndId>E2E-20261017-000011</EndToEndId><TxId>TX2026101700000011</TxId><UETR>5f0c2a7e-3b1d-4c8e-9a11-6d2f1e0b0011</UETR></PmtId><IntrBkSttlmAmt Ccy=\"USD\">182500.00</IntrBkSttlmAmt><IntrBkSttlmDt>2026-10-17</IntrBkSttlmDt><ChrgBr>SHAR</ChrgBr><InstgAgt><FinInstnId><BICFI>FICTINBBXXX</BICFI></FinInstnId></InstgAgt><InstdAgt><FinInstnId><BICFI>BKSVRUMMXXX</BICFI></FinInstnId></InstdAgt><IntrmyAgt1><FinInstnId><BICFI>BKSVRUMMXXX</BICFI></FinInstnId></IntrmyAgt1><Dbtr><Nm>Apex Petrochemicals Ltd</Nm><PstlAdr><StrtNm>Nariman Bhavan, Nariman Point</StrtNm><PstCd>400021</PstCd><TwnNm>Mumbai</TwnNm><Ctry>IN</Ctry></PstlAdr></Dbtr><DbtrAcct><Id><Othr><Id>900000002004</Id></Othr></Id></DbtrAcct><DbtrAgt><FinInstnId><BICFI>FICTINBBXXX</BICFI></FinInstnId></DbtrAgt><CdtrAgt><FinInstnId><BICFI>ZZVLRUMMXXX</BICFI></FinInstnId></CdtrAgt><Cdtr><Nm>Volga Heavy Industries LLC</Nm><PstlAdr><StrtNm>15 Leninsky Prospekt</StrtNm><PstCd>119071</PstCd><TwnNm>Moscow</TwnNm><Ctry>RU</Ctry></PstlAdr></Cdtr><CdtrAcct><Id><Othr><Id>800000003004</Id></Othr></Id></CdtrAcct><RmtInf><Ustrd>Payment for industrial pumps contract 7781</Ustrd></RmtInf></CdtTrfTxInf></FIToFICstmrCdtTrf></Document>",
+    "batch_id": "bat_01K7RQ8X0000000000000000AB",
+    "synthetic": true,
+    "simplified": true
+  }
+}

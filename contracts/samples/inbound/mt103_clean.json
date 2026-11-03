@@ -1,0 +1,32 @@
+{
+  "event_id": "019a3f5e-2c10-7a01-8b10-000000000007",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NS9CY",
+  "causation_id": null,
+  "payment_id": "pay_01K7RQ8X2M00000000003NS9CY",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:07:00.007Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4707-00f067aa0ba90207-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "MT26101700000007",
+    "format": "MT103",
+    "format_version": "POC-MT103-1.0",
+    "channel": "CROSS_BORDER",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "42750.00",
+      "currency": "USD"
+    },
+    "content_type": "text/x-swift-mt",
+    "raw_message": "{1:F01FICTINBBAXXX0000000000}{2:I103ZZSGSGSGXXXXN}{3:{121:5f0c2a7e-3b1d-4c8e-9a07-6d2f1e0b0007}}{4:\r\n:20:MT26101700000007\r\n:23B:CRED\r\n:32A:261017USD42750,00\r\n:50K:/900000002003\r\nDECCAN SOFTWARE SERVICES LLP\r\nLEVEL 4, CYBER TOWERS, HITEC CITY\r\nHYDERABAD 500081\r\nIN\r\n:52A:FICTINBBXXX\r\n:57A:ZZSGSGSGXXX\r\n:59:/800000003001\r\nMARINA BAY COMPONENTS PTE LTD\r\n8 MARINA VIEW\r\nSINGAPORE 018960\r\nSG\r\n:70:ELECTRONIC COMPONENTS ORDER 8812\r\n:71A:SHA\r\n-}",
+    "batch_id": "bat_01K7RQ8X0000000000000000AB",
+    "synthetic": true,
+    "simplified": true
+  }
+}

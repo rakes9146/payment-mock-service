@@ -1,0 +1,53 @@
+{
+  "event_id": "019a3f5e-2c10-7a01-8b10-000000000005",
+  "event_type": "PaymentSubmitted",
+  "event_version": 1,
+  "correlation_id": "pay_01K7RQ8X2M00000000003NRSY0",
+  "causation_id": null,
+  "payment_id": "pay_01K7RQ8X2M00000000003NRSY0",
+  "screening_request_id": null,
+  "producer": "payment-mock@1.0.0",
+  "timestamp": "2026-10-17T04:05:00.005Z",
+  "schema_version": "1.0.0",
+  "trace_context": {
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4705-00f067aa0ba90205-01"
+  },
+  "payload": {
+    "source_system": "MOCK",
+    "txn_ref": "FICTR52026101700000005",
+    "format": "RTGS",
+    "format_version": "POC-RTGS-1.0",
+    "channel": "DOMESTIC",
+    "direction": "OUTWARD",
+    "amount": {
+      "value": "740000.00",
+      "currency": "INR"
+    },
+    "content_type": "application/json",
+    "raw_message": {
+      "message_type": "R41",
+      "utr": "FICTR52026101700000005",
+      "value_date": "2026-10-17",
+      "amount": "740000.00",
+      "currency": "INR",
+      "sender": {
+        "ifsc": "FICT0001001",
+        "account_type": "10",
+        "account_number": "900000002004",
+        "name": "Apex Petrochemicals Ltd",
+        "address": "Nariman Bhavan, Nariman Point, Mumbai, Maharashtra 400021, IN"
+      },
+      "beneficiary": {
+        "ifsc": "FICT0003003",
+        "account_type": "10",
+        "account_number": "900000004001",
+        "name": "Nightfall Logistics Pvt Ltd",
+        "address": "18 Strand Road, Kolkata, West Bengal 700001, IN"
+      },
+      "sender_to_receiver_info": "Freight forwarding charges Q3 2026"
+    },
+    "batch_id": "bat_01K7RQ8X0000000000000000AB",
+    "synthetic": true,
+    "simplified": true
+  }
+}

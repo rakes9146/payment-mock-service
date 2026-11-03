@@ -1,0 +1,131 @@
+[
+  {
+    "_id": "FICT0001001",
+    "code_type": "IFSC",
+    "bank_name": "Fictus Bank",
+    "branch": "Mumbai Fort",
+    "town": "Mumbai",
+    "country": "IN",
+    "synthetic": true
+  },
+  {
+    "_id": "FICT0002002",
+    "code_type": "IFSC",
+    "bank_name": "Fictus Bank",
+    "branch": "Hyderabad Banjara Hills",
+    "town": "Hyderabad",
+    "country": "IN",
+    "synthetic": true
+  },
+  {
+    "_id": "FICT0003003",
+    "code_type": "IFSC",
+    "bank_name": "Fictus Bank",
+    "branch": "Kolkata Park Street",
+    "town": "Kolkata",
+    "country": "IN",
+    "synthetic": true
+  },
+  {
+    "_id": "FICT0009901",
+    "code_type": "IFSC",
+    "bank_name": "Fictus Urban Co-operative Bank",
+    "branch": "Nashik Road",
+    "town": "Nashik",
+    "country": "IN",
+    "screening_note": "RESTRICTED IFSC on watchlist POC-IFSC-001 (S1-R03). Use only in LEVEL_1_BASE scenarios.",
+    "synthetic": true
+  },
+  {
+    "_id": "ZZBK0000101",
+    "code_type": "IFSC",
+    "bank_name": "Zeta Sample Bank",
+    "branch": "Pune Camp",
+    "town": "Pune",
+    "country": "IN",
+    "synthetic": true
+  },
+  {
+    "_id": "ZZCB0000201",
+    "code_type": "IFSC",
+    "bank_name": "Coastal Sample Bank",
+    "branch": "Kochi Marine Drive",
+    "town": "Kochi",
+    "country": "IN",
+    "synthetic": true
+  },
+  {
+    "_id": "FICTINBB",
+    "code_type": "BIC8",
+    "bic11": "FICTINBBXXX",
+    "bank_name": "Fictus Bank",
+    "town": "Mumbai",
+    "country": "IN",
+    "synthetic": true
+  },
+  {
+    "_id": "ZZDBAEAD",
+    "code_type": "BIC8",
+    "bic11": "ZZDBAEADXXX",
+    "bank_name": "Dunes Demo Bank",
+    "town": "Dubai",
+    "country": "AE",
+    "synthetic": true
+  },
+  {
+    "_id": "ZZSHAEAS",
+    "code_type": "BIC8",
+    "bic11": "ZZSHAEASXXX",
+    "bank_name": "Sharjah Sample Bank",
+    "town": "Sharjah",
+    "country": "AE",
+    "synthetic": true
+  },
+  {
+    "_id": "ZZLDGB2L",
+    "code_type": "BIC8",
+    "bic11": "ZZLDGB2LXXX",
+    "bank_name": "Lionsgate Demo Bank",
+    "town": "London",
+    "country": "GB",
+    "synthetic": true
+  },
+  {
+    "_id": "ZZSGSGSG",
+    "code_type": "BIC8",
+    "bic11": "ZZSGSGSGXXX",
+    "bank_name": "Straits Sample Bank",
+    "town": "Singapore",
+    "country": "SG",
+    "synthetic": true
+  },
+  {
+    "_id": "ZZVLRUMM",
+    "code_type": "BIC8",
+    "bic11": "ZZVLRUMMXXX",
+    "bank_name": "Volga Sample Bank",
+    "town": "Moscow",
+    "country": "RU",
+    "synthetic": true
+  },
+  {
+    "_id": "BKSVRUMM",
+    "code_type": "BIC8",
+    "bic11": "BKSVRUMMXXX",
+    "bank_name": "Bank Severny",
+    "town": "Moscow",
+    "country": "RU",
+    "screening_note": "BANNED BIC on watchlist POC-BIC-001 (S1-R02). Use only in LEVEL_1_BASE scenarios.",
+    "synthetic": true
+  },
+  {
+    "_id": "PSPLIRTH",
+    "code_type": "BIC8",
+    "bic11": "PSPLIRTHXXX",
+    "bank_name": "Persepolis Trade Bank",
+    "town": "Tehran",
+    "country": "IR",
+    "screening_note": "BANNED BIC on watchlist POC-BIC-002, country IR (S1-R02, S1-R04). Use only in LEVEL_1_BASE scenarios.",
+    "synthetic": true
+  }
+]

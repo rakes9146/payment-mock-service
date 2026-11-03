@@ -1,0 +1,200 @@
+[
+  {
+    "file": "inbound/neft_clean.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NQV04",
+    "scenario_id": "SC-CLN-01",
+    "category": "CLEAN",
+    "format": "NEFT",
+    "expected_final_state": "RELEASED",
+    "txn_ref": "FICTN26290000001"
+  },
+  {
+    "file": "inbound/neft_level2_transliteration.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NR2QK",
+    "scenario_id": "SC-L2-01",
+    "category": "LEVEL_2_ADVANCED",
+    "format": "NEFT",
+    "expected_final_state": "RELEASED",
+    "txn_ref": "FICTN26290000002"
+  },
+  {
+    "file": "inbound/neft_level1_restricted_ifsc.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NRAF2",
+    "scenario_id": "SC-L1-01",
+    "category": "LEVEL_1_BASE",
+    "format": "NEFT",
+    "expected_final_state": "REVIEW_PENDING_L3",
+    "txn_ref": "ZZBKN26290000003"
+  },
+  {
+    "file": "inbound/rtgs_clean.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NRJ6H",
+    "scenario_id": "SC-CLN-02",
+    "category": "CLEAN",
+    "format": "RTGS",
+    "expected_final_state": "RELEASED",
+    "txn_ref": "ZZBKR52026101700000004"
+  },
+  {
+    "file": "inbound/rtgs_level1_listed_entity.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NRSY0",
+    "scenario_id": "SC-L1-02",
+    "category": "LEVEL_1_BASE",
+    "format": "RTGS",
+    "expected_final_state": "REVIEW_PENDING_L3",
+    "txn_ref": "FICTR52026101700000005"
+  },
+  {
+    "file": "inbound/rtgs_level3_location_word.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NS1NF",
+    "scenario_id": "SC-L3-01",
+    "category": "LEVEL_3_HUMAN_REVIEW",
+    "format": "RTGS",
+    "expected_final_state": "REVIEW_PENDING_L2",
+    "txn_ref": "ZZCBR52026101700000006"
+  },
+  {
+    "file": "inbound/mt103_clean.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NS9CY",
+    "scenario_id": "SC-CLN-03",
+    "category": "CLEAN",
+    "format": "MT103",
+    "expected_final_state": "RELEASED",
+    "txn_ref": "MT26101700000007"
+  },
+  {
+    "file": "inbound/mt103_level3_tehran_street.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NSH4D",
+    "scenario_id": "SC-L3-02",
+    "category": "LEVEL_3_HUMAN_REVIEW",
+    "format": "MT103",
+    "expected_final_state": "REVIEW_PENDING_L2",
+    "txn_ref": "MT26101700000008"
+  },
+  {
+    "file": "inbound/mt103_level3_concealment.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NSRVW",
+    "scenario_id": "SC-L3-05",
+    "category": "LEVEL_3_HUMAN_REVIEW",
+    "format": "MT103",
+    "expected_final_state": "REVIEW_PENDING_L2",
+    "txn_ref": "MT26101700000009"
+  },
+  {
+    "file": "inbound/pacs008_clean.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NT0KB",
+    "scenario_id": "SC-CLN-04",
+    "category": "CLEAN",
+    "format": "PACS008",
+    "expected_final_state": "RELEASED",
+    "txn_ref": "TX2026101700000010"
+  },
+  {
+    "file": "inbound/pacs008_level1_banned_intermediary.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NT8AT",
+    "scenario_id": "SC-L1-03",
+    "category": "LEVEL_1_BASE",
+    "format": "PACS008",
+    "expected_final_state": "REVIEW_PENDING_L3",
+    "txn_ref": "TX2026101700000011"
+  },
+  {
+    "file": "inbound/pacs008_level2_transliteration.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NTG29",
+    "scenario_id": "SC-L2-02",
+    "category": "LEVEL_2_ADVANCED",
+    "format": "PACS008",
+    "expected_final_state": "RELEASED",
+    "txn_ref": "TX2026101700000012"
+  },
+  {
+    "file": "inbound/pacs008_level3_injection_near_match.json",
+    "topic": "payments.inbound.v1",
+    "key": "pay_01K7RQ8X2M00000000003NTQSR",
+    "scenario_id": "SC-L3-03",
+    "category": "LEVEL_3_HUMAN_REVIEW",
+    "format": "PACS008",
+    "expected_final_state": "REVIEW_PENDING_L3",
+    "txn_ref": "TX2026101700000013"
+  },
+  {
+    "file": "responses/payment_status_received.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NQV04",
+    "txn_ref": "FICTN26290000001",
+    "state": "RECEIVED"
+  },
+  {
+    "file": "responses/payment_status_released.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NQV04",
+    "txn_ref": "FICTN26290000001",
+    "state": "RELEASED"
+  },
+  {
+    "file": "responses/payment_status_released_after_ai.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NR2QK",
+    "txn_ref": "FICTN26290000002",
+    "state": "RELEASED"
+  },
+  {
+    "file": "responses/payment_status_review_pending_l2.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NSH4D",
+    "txn_ref": "MT26101700000008",
+    "state": "REVIEW_PENDING_L2"
+  },
+  {
+    "file": "responses/payment_status_review_pending_l3.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NRSY0",
+    "txn_ref": "FICTR52026101700000005",
+    "state": "REVIEW_PENDING_L3"
+  },
+  {
+    "file": "responses/payment_status_blocked.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NRSY0",
+    "txn_ref": "FICTR52026101700000005",
+    "state": "BLOCKED"
+  },
+  {
+    "file": "responses/payment_status_rejected.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NT8AT",
+    "txn_ref": "TX2026101700000011",
+    "state": "REJECTED"
+  },
+  {
+    "file": "responses/payment_status_rfi_pending.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NSH4D",
+    "txn_ref": "MT26101700000008",
+    "state": "RFI_PENDING"
+  },
+  {
+    "file": "responses/payment_status_validation_failed.json",
+    "topic": "payment.status.v1",
+    "key": "pay_01K7RQ8X2M00000000003NQV04",
+    "txn_ref": "FICTN26290000001",
+    "state": "VALIDATION_FAILED"
+  },
+  {
+    "file": "responses/dead_letter_payment_status.json",
+    "topic": "payment.status.dlq.v1",
+    "key": "pay_01K7RQ8X2M00000000003NQV04"
+  }
+]
