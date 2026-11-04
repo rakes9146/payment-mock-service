@@ -12,6 +12,7 @@ from pymongo.database import Database
 
 FORMATS = ["NEFT", "RTGS", "MT103", "PACS008"]
 CATEGORIES = ["CLEAN", "LEVEL_1_BASE", "LEVEL_2_ADVANCED", "LEVEL_3_HUMAN_REVIEW", "INVALID"]
+PAYMENT_CATEGORIES = [*CATEGORIES, "CUSTOM"]   # CUSTOM = hand-made through the Swagger API
 DAY = 24 * 3600
 
 
@@ -44,7 +45,7 @@ VALIDATORS: dict[str, dict[str, Any] | None] = {
                      "validation", "created_at", "synthetic"],
         "properties": {"_id": {"bsonType": "string", "pattern": "^pay_[0-9A-HJKMNP-TV-Z]{26}$"},
                        "source_system": {"bsonType": "string"}, "txn_ref": {"bsonType": "string"},
-                       "format": {"enum": FORMATS}, "category": {"enum": CATEGORIES},
+                       "format": {"enum": FORMATS}, "category": {"enum": PAYMENT_CATEGORIES},
                        "validation": {"bsonType": "object", "required": ["status", "issues"]},
                        "synthetic": {"enum": [True]}}}),
     "outbox": _v({

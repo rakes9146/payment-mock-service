@@ -8,6 +8,8 @@ from typing import Any
 
 from confluent_kafka import Consumer, Producer
 
+from .api.app import ApiContext
+from .api.server import ApiServer
 from .config import PROJECT_ROOT, Settings
 from .logging import get_logger
 from .messaging.consumer import StatusConsumer
@@ -27,7 +29,9 @@ from .persistence.repositories import (
 )
 from .scenarios.catalog import Catalog
 from .scenarios.selector import ScenarioSelector
-from .scheduler import install_signal_handlers, run_fixed_rate
+from .scheduler import install_signal_handlers, run_controlled
+from .services.control import GenerationControl
+from .services.custom_service import CustomPaymentService
 from .services.generation_service import GenerationService
 from .services.status_service import StatusService
 from .stub.orchestrator_stub import STUB_GROUP, OrchestratorStub
@@ -135,19 +139,41 @@ def run_service(settings: Settings, mode: str | None = None, do_bootstrap: bool 
         stub = build_stub(settings, repos)
         start("stub-orchestrator", lambda: stub.run(stop))
 
-    if producing and settings.generation.enabled:
+    control = GenerationControl(settings.generation)
+    gen: GenerationService | None = None
+    custom: CustomPaymentService | None = None
+    if producing:
         gen = build_generation_service(settings, client, db, catalog, repos, publisher)
+        custom = CustomPaymentService(settings, catalog, repos.counters, repos.payments, repos.outbox, repos.batches,
+                                      make_uow(settings, client), publisher)
+    api: ApiServer | None = None
+    if settings.api.enabled:
+        api = ApiServer(ApiContext(settings, control, db["payments"], custom, gen))
+        api.start()
+    if not settings.generation.enabled:
+        log.info("automatic_generation_off", hint="enable it in Swagger: POST /api/v1/mock/generation/enable")
+
+    if gen is not None:
+        generator = gen
+
+        def tick(n: int, p) -> None:
+            with control.run_lock:
+                res = generator.run_tick(n, formats=list(p.formats), per_format_count=p.per_format_count)
+            control.record(res.batch_id, res.generated)
+
         log.info("scheduler_started", interval=settings.generation.interval_seconds,
-                 per_format=settings.generation.per_format_count, max_ticks=settings.generation.max_ticks)
-        run_fixed_rate(lambda n: gen.run_tick(n), settings.generation.interval_seconds, stop,
-                       settings.generation.max_ticks)
+                 per_format=settings.generation.per_format_count, max_ticks=settings.generation.max_ticks,
+                 enabled=settings.generation.enabled)
+        run_controlled(tick, control, stop, settings.generation.max_ticks)
         if settings.generation.max_ticks is not None and consuming and not stop.is_set():
             log.info("draining_status_replies", seconds=DRAIN_SECONDS)  # bounded demo: let replies arrive
             stop.wait(DRAIN_SECONDS)
-    elif threads:
-        stop.wait()  # nothing to schedule: serve consumer/relay until signalled or a worker crashes
+    elif threads or api is not None:
+        stop.wait()  # nothing to schedule: serve consumer/relay/API until signalled or a worker crashes
 
     stop.set()
+    if api is not None:
+        api.stop()
     for t in threads:
         t.join(timeout=15)
     if publisher:

@@ -58,7 +58,7 @@ ensureCollection("payments", { $jsonSchema: {
     source_system: { bsonType: "string" },
     txn_ref: { bsonType: "string" },
     format: { enum: ["NEFT", "RTGS", "MT103", "PACS008"] },
-    category: { enum: ["CLEAN", "LEVEL_1_BASE", "LEVEL_2_ADVANCED", "LEVEL_3_HUMAN_REVIEW", "INVALID"] },
+    category: { enum: ["CLEAN", "LEVEL_1_BASE", "LEVEL_2_ADVANCED", "LEVEL_3_HUMAN_REVIEW", "INVALID", "CUSTOM"] },
     validation: { bsonType: "object", required: ["status", "issues"] },
     synthetic: { enum: [true] } } } });
 mdb.payments.createIndex({ source_system: 1, txn_ref: 1 }, { unique: true, name: "uq_source_txn_ref" });

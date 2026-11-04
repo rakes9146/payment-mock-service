@@ -68,6 +68,8 @@ services:
       MOCK__MONGO__URI: mongodb://mongo:27017/?replicaSet=rs0
       MOCK__STUB_ORCHESTRATOR__ENABLED: ${STUB:-false}
       MOCK__GENERATION__INTERVAL_SECONDS: ${INTERVAL:-10}
+      MOCK__GENERATION__ENABLED: ${AUTO:-false}     # automatic sending is OFF; use Swagger at http://localhost:8090/docs (or AUTO=true)
+    ports: ["8090:8090"]
 
 volumes:
   mongo-data:

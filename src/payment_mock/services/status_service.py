@@ -75,8 +75,8 @@ class StatusService:
             },
             "$push": {"status_history": history},
         }
-        if "verification" not in payment and _gradeable(p["state"], p["is_terminal"]):
-            expected = payment["expected"]["final_state"]
+        if "verification" not in payment and payment.get("expected") and _gradeable(p["state"], p["is_terminal"]):
+            expected = payment["expected"]["final_state"]   # hand-made (Swagger) payments carry no expectation: nothing to grade
             update["$set"]["verification"] = {
                 "expected_final_state": expected, "actual_state": p["state"],
                 "match": expected == p["state"], "evaluated_at": now,

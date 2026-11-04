@@ -20,7 +20,9 @@ docker compose -f docker/docker-compose.yml up --build            # mock + Kafka
 STUB=true docker compose -f docker/docker-compose.yml up --build  # also run the TEST-ONLY stub orchestrator
 ```
 
-Within ~35 s `mockdb.payments` holds 60+ payments and the same number of events are on `payments.inbound.v1`.
+**Automatic sending is OFF at start.** Open the Swagger console at **http://localhost:8090/docs** to send your own payments
+or switch the timer on (see "Swagger test console" below), or start with `AUTO=true` to keep the old behaviour. With the timer on,
+within ~35 s `mockdb.payments` holds 60+ payments and the same number of events are on `payments.inbound.v1`.
 With the stub enabled, check the outcome:
 
 ```bash
@@ -52,6 +54,32 @@ ruff check src tests && mypy src
 The pacs.008 XSD test is skipped unless `schemas/xsd/pacs.008.001.08.xsd` exists. The official XSD is free from
 iso20022.org.
 
+## Swagger test console (manual tests)
+
+`payment-mock run` also starts a small web API (default port **8090**, `api:` in `config/config.yaml`). Open **http://localhost:8090/docs**.
+
+| Call | What it does |
+|---|---|
+| `GET /api/v1/mock/generation` | is the automatic generator on, and at what rate |
+| `POST /api/v1/mock/generation/enable` | switch the timer **on** (optional `interval_seconds`, `per_format_count`, `formats`) |
+| `POST /api/v1/mock/generation/disable` | switch it **off** (it is off at start: `generation.enabled: false`) |
+| `POST /api/v1/mock/generation/run-once` | one random batch right now, timer stays as it is |
+| `POST /api/v1/mock/payments/custom` | **one payment you design**, any of `NEFT`, `RTGS`, `MT103`, `PACS008`, sent to `payments.inbound.v1` |
+| `GET /api/v1/mock/payments/{payment_id}?wait_seconds=20` | the message that was sent and the states the orchestrator reported back |
+| `GET /api/v1/mock/payments?origin=manual` | the latest payments |
+
+`payments/custom` has four ready examples in the *Examples* drop-down (a NEFT near-match name, an RTGS, an MT103 with a place word, a pacs.008
+with prompt-injection text). You choose the names, accounts, bank codes, amount and the **narrative** (the free text the AI reads); the service
+builds the message with the same renderers and validators as the generator, wraps it in the same envelope and publishes it. A message that
+fails format validation is refused with the reasons (`422`), unless `send_even_if_invalid` is true (to see how the orchestrator reacts to a bad one).
+Leave the bank codes out to use seeded synthetic banks.
+
+Typical manual test: send a payment, copy `payment_id`, call `GET /payments/{payment_id}?wait_seconds=30`, then search the same `payment_id` in the
+audit trail or in LangSmith to see the AI steps. Hand-made payments are stored with `origin: MANUAL`, `category: CUSTOM` and no expected outcome, so
+`payment-mock report` ignores them.
+
+Set `MOCK__API__API_KEY` to require the header `X-API-Key`. It is a developer tool: it can inject payments, so do not expose it publicly.
+
 ## Configuration
 
 `config/config.yaml` holds the defaults, `config/config.local.yaml` (git-ignored) overrides them, and environment
@@ -81,7 +109,7 @@ ACLs needed: WRITE on `payments.inbound.v1`; READ on `payment.status.v1` and gro
 
 | Command | What it does |
 |---|---|
-| `payment-mock run [--mode all\|producer\|consumer] [--no-bootstrap]` | scheduler + outbox relay + status consumer (+ stub if enabled) |
+| `payment-mock run [--mode all\|producer\|consumer] [--no-bootstrap]` | Swagger API + scheduler (off until enabled) + outbox relay + status consumer (+ stub if enabled) |
 | `payment-mock generate [--format NEFT ...] [--count N] [--category CLEAN] [--idempotency-key K]` | one on-demand batch; a repeated key does nothing |
 | `payment-mock consume` | status consumer only |
 | `payment-mock relay [--once]` | outbox relay only |
