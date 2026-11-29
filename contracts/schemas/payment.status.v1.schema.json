@@ -193,6 +193,9 @@
             "null"
           ]
         },
+        "format": {"type": ["string", "null"]},
+        "amount": {"type": ["object", "null"]},
+        "parties": {"type": ["object", "null"]},
         "applied_decision_id": {
           "type": [
             "string",
