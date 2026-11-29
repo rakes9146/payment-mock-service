@@ -25,7 +25,7 @@ class AppCfg(BaseModel):
 
 
 class GenerationCfg(BaseModel):
-    enabled: bool = True
+    enabled: bool = False        # automatic sending is OFF at start; switch it on in Swagger (POST /api/v1/mock/generation/enable)
     interval_seconds: float = 10
     per_format_count: int = 5
     formats: list[str] = Field(default_factory=lambda: ["NEFT", "RTGS", "MT103", "PACS008"])
@@ -97,6 +97,13 @@ class MongoCfg(BaseModel):
     use_transactions: bool = True
 
 
+class ApiCfg(BaseModel):
+    enabled: bool = True
+    host: str = "0.0.0.0"
+    port: int = 8090
+    api_key: str | None = None  # when set, every call needs the header X-API-Key (env only: MOCK__API__API_KEY)
+
+
 class StubCfg(BaseModel):
     enabled: bool = False
     delay_ms: int = 200
@@ -113,6 +120,7 @@ class Settings(BaseSettings):
     outbox: OutboxCfg = OutboxCfg()
     mongo: MongoCfg = MongoCfg()
     stub_orchestrator: StubCfg = StubCfg()
+    api: ApiCfg = ApiCfg()
 
     @classmethod
     def settings_customise_sources(

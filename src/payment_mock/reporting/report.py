@@ -35,7 +35,9 @@ class Report:
 
 
 def build_report(db, batch_id: str | None = None, limit_mismatches: int = 50) -> Report:
-    q: dict[str, Any] = {"batch_id": batch_id} if batch_id else {}
+    q: dict[str, Any] = {"origin": {"$ne": "MANUAL"}}   # hand-made payments have no expected outcome
+    if batch_id:
+        q["batch_id"] = batch_id
     rep = Report(orphans=db["orphan_statuses"].count_documents({}))
     proj = {"category": 1, "format": 1, "scenario_id": 1, "txn_ref": 1, "verification": 1, "expected.final_state": 1,
             "status.state": 1}

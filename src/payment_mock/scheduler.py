@@ -7,6 +7,7 @@ import time
 from collections.abc import Callable
 
 from .logging import get_logger
+from .services.control import GenerationControl, GenerationParams
 
 log = get_logger(__name__)
 
@@ -50,4 +51,37 @@ def run_fixed_rate(
     finally:
         if on_stop:
             on_stop()
+    return n
+
+
+def run_controlled(
+    tick: Callable[[int, GenerationParams], object],
+    control: GenerationControl,
+    stop: threading.Event,
+    max_ticks: int | None = None,
+    poll_seconds: float = 0.25,
+) -> int:
+    """Like run_fixed_rate, but the on/off switch and the rate come from `control` and can change while running.
+
+    While disabled nothing is generated. Enabling starts a run at once, then one every `interval_seconds`.
+    Returns the number of runs (stops early when max_ticks is reached, or `stop` is set).
+    """
+    n = 0
+    last: float | None = None
+    while not stop.is_set():
+        p = control.params()
+        if p.enabled:
+            now = time.monotonic()
+            if last is None or now - last >= p.interval_seconds:
+                last = now
+                n += 1
+                try:
+                    tick(n, p)
+                except Exception:  # noqa: BLE001 - a failing run must not kill the scheduler
+                    log.exception("tick_failed", tick=n)
+                if max_ticks is not None and n >= max_ticks:
+                    break
+        else:
+            last = None
+        stop.wait(poll_seconds)
     return n

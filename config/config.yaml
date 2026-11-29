@@ -4,7 +4,7 @@ app:
   run_mode: all            # all | producer | consumer
   log_level: INFO
 generation:
-  enabled: true
+  enabled: false           # automatic sending is OFF at start; enable it in Swagger (POST /api/v1/mock/generation/enable)
   interval_seconds: 10
   per_format_count: 5
   formats: [NEFT, RTGS, MT103, PACS008]
@@ -52,3 +52,7 @@ mongo:
 stub_orchestrator:
   enabled: false
   delay_ms: 200
+api:
+  enabled: true            # Swagger UI at http://localhost:8090/docs
+  host: 0.0.0.0
+  port: 8090
